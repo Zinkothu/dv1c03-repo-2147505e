@@ -12,4 +12,17 @@ pipeline {
             }
         }
     }
+    stage('STG2-2147505e') {
+            steps {
+                sh '''
+                    docker rm -f CCWA-2147505e-appsvr || true
+                    docker run -dit --name CCWA-2147505e-appsvr -p 33100:80 \
+                        ccwa-2147505e-temp-svr-image apache2ctl -D FOREGROUND
+                    sleep 3
+                    docker ps
+                '''
+                echo 'STG2-2147505e: CCWA App Server is setup and running'
+            }
+        }
+    }
 }
