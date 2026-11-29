@@ -6,9 +6,10 @@ pipeline {
     }
 
     stages {
+
         stage('STG1-2147505e') {
             steps {
-                echo 'STG1-2147505e: Release environment for CCWA is ready.'
+                echo 'STG1-2147505e: Release environment For CCWA is ready.'
             }
         }
 
@@ -16,19 +17,15 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f CCWA-2147505e-appsvr || true
-
                     docker run -dit --name CCWA-2147505e-appsvr -p 33100:80 \
                         ccwa-2147505e-temp-svr-image apache2ctl -D FOREGROUND
-
                     sleep 3
-
                     docker ps
                 '''
-
                 echo 'STG2-2147505e: CCWA App Server is setup and running'
             }
         }
-        
+
         stage('STG3-2147505e') {
             parallel {
                 stage('CCWA-Scope1-2147505e') {
@@ -46,6 +43,33 @@ pipeline {
                         echo 'Scope3 Validation Status Generated'
                     }
                 }
+            }
+        }
+
+        stage('STG4-2147505e') {
+            steps {
+                script {
+                    def decision = input(
+                        message: 'After validation, proceed or abort the pipeline?',
+                        parameters: [
+                            choice(name: 'Decision',
+                                   choices: ['Proceed', 'Abort'],
+                                   description: 'Select Proceed or Abort')
+                        ]
+                    )
+                    if (decision == 'Proceed') {
+                        echo 'STG4-2147505e: Approve to continue the pipeline.'
+                    } else {
+                        currentBuild.result = 'ABORTED'
+                        error('Pipeline aborted by user.')
+                    }
+                }
+            }
+        }
+
+        stage('STG5-2147505e') {
+            steps {
+                echo 'STG5-2147505e: Getting ready for next phase'
             }
         }
     }
