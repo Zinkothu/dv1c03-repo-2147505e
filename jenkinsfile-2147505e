@@ -1,0 +1,8 @@
+pipeline {
+    agent any
+    triggers { pollSCM('*/3 * * * *') 
+
+    stages {
+        stage('STG1-2147505E') {
+            steps { echo 'STG1-2147505E: Release environment For CCWA is ready.' }
+        }
