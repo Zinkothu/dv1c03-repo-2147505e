@@ -1,8 +1,15 @@
 pipeline {
     agent any
-    triggers { pollSCM('H/3 * * * *') 
+
+    triggers {
+        pollSCM('H/3 * * * *')
+    }
 
     stages {
-        stage('STG1-2147505E') {
-            steps { echo 'STG1-2147505E: Release environment For CCWA is ready.' }
+        stage('STG1-2147505e') {
+            steps {
+                echo 'STG1-2147505e: Release environment For CCWA is ready.'
+            }
         }
+    }
+}
