@@ -28,5 +28,25 @@ pipeline {
                 echo 'STG2-2147505e: CCWA App Server is setup and running'
             }
         }
+        
+        stage('STG3-2147505e') {
+            parallel {
+                stage('CCWA-Scope1-2147505e') {
+                    steps {
+                        echo 'Scope1 Validation Status Generated'
+                    }
+                }
+                stage('CCWA-Scope2-2147505e') {
+                    steps {
+                        echo 'Scope2 Validation Status Generated'
+                    }
+                }
+                stage('CCWA-Scope3-2147505e') {
+                    steps {
+                        echo 'Scope3 Validation Status Generated'
+                    }
+                }
+            }
+        }
     }
 }
