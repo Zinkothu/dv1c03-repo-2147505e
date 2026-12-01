@@ -1,4 +1,4 @@
-# CCWA Release Pipeline – Assignment 2
+# CCWA Release Pipeline 
 
 ## Project Overview
 
